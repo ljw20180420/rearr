@@ -88,7 +88,7 @@ A dedicated web server is at [qiangwulab](https://qiangwulab.sjtu.edu.cn).
 ```
 - Merge rearr_test repository
 - java version manager
-- pip -> bioconda
+- 发布pypi包，再从pypi包发布bioconda包
 - [ ] Use GNU autotools to install Rearrangement
 
 - R
