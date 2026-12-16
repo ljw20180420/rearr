@@ -18,4 +18,5 @@ if __name__ == "__main__":
     # sim.fillin_sim(cfg)
 
     draw.draw_sim_time_memory_benchmark(cfg=cfg)
-    # draw.draw_sim_accuracy_benchmark(cfg=cfg)
+    draw.draw_sim_accuracy_benchmark_agg(cfg=cfg)
+    draw.draw_sim_accuracy_benchmark(cfg=cfg)

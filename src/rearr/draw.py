@@ -9,9 +9,10 @@ def plotly_template() -> go.layout.Template:
             width=800,
             height=500,
             font={
-                "size": 12,
+                "size": 20,
                 "color": "black",
             },
+            legend={"tracegroupgap": 0},
             xaxis={
                 "ticks": "outside",
                 "ticklen": 5,
@@ -26,6 +27,10 @@ def plotly_template() -> go.layout.Template:
                 "ticklen": 5,
                 "tickcolor": "black",
                 "automargin": True,
+            },
+            margin={
+                "t": 5,
+                "b": 195,
             },
         )
     )
@@ -53,9 +58,9 @@ def draw_sim_time_memory_benchmark(cfg) -> None:
         ],
         ignore_index=True,
     )
-    scattergap = 0.3
     offsets = [
-        (scattergap - 1) / 2 + (ri + 0.5) / len(cfg["ref_lens"]) * (1 - scattergap)
+        (cfg["scattergap"] - 1) / 2
+        + (ri + 0.5) / len(cfg["ref_lens"]) * (1 - cfg["scattergap"])
         for ri in range(len(cfg["ref_lens"]))
     ]
     for target in ["wall_time", "memory"]:
@@ -81,12 +86,12 @@ def draw_sim_time_memory_benchmark(cfg) -> None:
                             marker={
                                 "symbol": symbol_dict[error_rate],
                                 "color": color_dict[error_rate],
-                                "size": 5,
+                                "size": cfg["marker_size"],
                                 "line": {"width": 0.5},
                             },
                             name=error_rate,
                             legendgroup=error_rate,
-                            showlegend=ref_len == 100,
+                            showlegend=ref_len == cfg["ref_lens"][0],
                         )
                     )
                 for x in range(len(cfg["libs"])):
@@ -99,18 +104,19 @@ def draw_sim_time_memory_benchmark(cfg) -> None:
                         xanchor="center",
                         yanchor="top",
                         font={
-                            "size": 8,
+                            "size": cfg["annotation_size"],
                         },
                     )
 
             fig.update_xaxes(
                 type="category",
                 categoryorder="array",
-                categoryarray=cfg["libs"],
+                categoryarray=list(cfg["libs"].keys()),
+                tickangle=cfg["x_tickangle"],
             )
             fig.update_layout(
                 scattermode="group",
-                scattergap=scattergap,
+                scattergap=cfg["scattergap"],
                 legend_title_text="error rate",
                 xaxis_title="package",
                 yaxis_title="time (s)" if target == "wall_time" else "memory (kB)",
@@ -208,11 +214,14 @@ def draw_sim_accuracy_benchmark(cfg) -> None:
                     )
 
                 fig.update_xaxes(
-                    type="category", categoryorder="array", categoryarray=cfg["libs"]
+                    type="category",
+                    categoryorder="array",
+                    categoryarray=list(cfg["libs"].keys()),
+                    tickangle=cfg["x_tickangle"],
                 )
                 fig.update_layout(
                     scattermode="group",
-                    scattergap=0.4,
+                    scattergap=cfg["scattergap"],
                     legend_title_text="junction error type",
                     xaxis_title="package",
                     yaxis_title="error (bp)",
@@ -224,6 +233,125 @@ def draw_sim_accuracy_benchmark(cfg) -> None:
                     / "accuracy"
                     / f"{mode}_{ref_len}_{error_rate}.pdf"
                 )
+
+
+def draw_sim_accuracy_benchmark_agg(cfg) -> None:
+    color_dict = {
+        0.01: "red",
+        0.02: "green",
+        0.03: "blue",
+        0.04: "purple",
+        0.05: "black",
+    }
+    symbol_dict = {
+        0.01: "circle-open",
+        0.02: "square-open",
+        0.03: "diamond-open",
+        0.04: "cross-thin-open",
+        0.05: "x-thin-open",
+    }
+    offsets = [
+        (cfg["scattergap"] - 1) / 2
+        + (ri + 0.5) / len(cfg["ref_lens"]) * (1 - cfg["scattergap"])
+        for ri in range(len(cfg["ref_lens"]))
+    ]
+    (cfg["output_dir"] / "draw" / "accuracy_agg").mkdir(exist_ok=True, parents=True)
+    for mode in cfg["modes"]:
+        df = (
+            pd
+            .concat(
+                [
+                    pd.read_csv(
+                        cfg["output_dir"]
+                        / lib
+                        / "fillin"
+                        / f"{mode}_{ref_len}_{error_rate}.csv",
+                        header=0,
+                    ).assign(lib=lib, ref_len=ref_len, error_rate=error_rate)
+                    for lib in cfg["libs"]
+                    for ref_len in cfg["ref_lens"]
+                    for error_rate in cfg["error_rates"]
+                ],
+                ignore_index=True,
+            )
+            .groupby(["lib", "ref_len", "error_rate"], as_index=False)
+            .agg(
+                rpos1_d_mean=pd.NamedAgg(
+                    column="rpos1_d",
+                    aggfunc="mean",
+                ),
+                rpos2_d_mean=pd.NamedAgg(
+                    column="rpos2_d",
+                    aggfunc="mean",
+                ),
+                qpos1_d_mean=pd.NamedAgg(
+                    column="qpos1_d",
+                    aggfunc="mean",
+                ),
+                qpos2_d_mean=pd.NamedAgg(
+                    column="qpos2_d",
+                    aggfunc="mean",
+                ),
+            )
+            .assign(
+                error=lambda df: df[
+                    ["rpos1_d_mean", "rpos2_d_mean", "qpos1_d_mean", "qpos2_d_mean"]
+                ].mean(axis=1)
+            )
+        )
+        fig = go.Figure()
+        for ri, ref_len in enumerate(cfg["ref_lens"]):
+            for error_rate in cfg["error_rates"]:
+                df_slice = df.query(
+                    "ref_len == @ref_len and error_rate == @error_rate"
+                ).reset_index(drop=True)
+
+                fig = fig.add_trace(
+                    go.Scatter(
+                        x=df_slice["lib"],
+                        y=df_slice["error"],
+                        offsetgroup=ref_len,
+                        mode="markers",
+                        marker={
+                            "symbol": symbol_dict[error_rate],
+                            "color": color_dict[error_rate],
+                            "size": cfg["marker_size"],
+                            "line": {"width": 0.5},
+                        },
+                        name=error_rate,
+                        legendgroup=error_rate,
+                        showlegend=ref_len == cfg["ref_lens"][0],
+                    )
+                )
+            for x in range(len(cfg["libs"])):
+                fig.add_annotation(
+                    x=x + offsets[ri],
+                    y=0,
+                    text=ref_len,
+                    showarrow=False,
+                    textangle=90,
+                    xanchor="center",
+                    yanchor="top",
+                    font={
+                        "size": cfg["annotation_size"],
+                    },
+                )
+
+        fig.update_xaxes(
+            type="category",
+            categoryorder="array",
+            categoryarray=list(cfg["libs"].keys()),
+            tickangle=cfg["x_tickangle"],
+        )
+        fig.update_layout(
+            scattermode="group",
+            scattergap=cfg["scattergap"],
+            legend_title_text="error rate",
+            xaxis_title="package",
+            yaxis_title="mean error (bp)",
+            template=plotly_template(),
+        )
+        fig.write_image(cfg["output_dir"] / "draw" / "accuracy_agg" / f"{mode}.pdf")
 
 
 def draw_real_time_memory_benchmark(cfg: dict):
@@ -238,7 +366,7 @@ def draw_real_time_memory_benchmark(cfg: dict):
             ],
             ignore_index=True,
         )
-        .groupby("lib", as_index=False)
+        .groupby(["lib", "mode"], as_index=False)
         .agg(
             wall_time_mean=pd.NamedAgg(column="wall_time", aggfunc="mean"),
             wall_time_sem=pd.NamedAgg(column="wall_time", aggfunc="sem"),
@@ -246,25 +374,30 @@ def draw_real_time_memory_benchmark(cfg: dict):
             memory_sem=pd.NamedAgg(column="memory", aggfunc="sem"),
         )
     )
-    for target in ["wall_time", "memory"]:
-        if target == "wall_time":
-            draw_dir = cfg["output_dir"] / "draw" / "time"
-        else:
-            draw_dir = cfg["output_dir"] / "draw" / "memory"
-        draw_dir.mkdir(exist_ok=True, parents=True)
-        fig = px.scatter(
-            df,
-            x="lib",
-            y=f"{target}_mean",
-            error_y=f"{target}_sem",
-            color_discrete_sequence=["black"],
-        )
-        fig.update_xaxes(
-            type="category", categoryorder="array", categoryarray=cfg["libs"]
-        )
-        fig.update_layout(
-            xaxis_title="package",
-            yaxis_title="time (s)" if target == "wall_time" else "memory (kB)",
-            template=plotly_template(),
-        )
-        fig.write_image(draw_dir / "real.pdf")
+    for mode in cfg["modes"]:
+        df_mode = df.query("mode == @mode").reset_index(drop=True)
+        for target in ["wall_time", "memory"]:
+            if target == "wall_time":
+                draw_dir = cfg["output_dir"] / "draw" / "time"
+            else:
+                draw_dir = cfg["output_dir"] / "draw" / "memory"
+            draw_dir.mkdir(exist_ok=True, parents=True)
+            fig = px.scatter(
+                df_mode,
+                x="lib",
+                y=f"{target}_mean",
+                error_y=f"{target}_sem",
+                color_discrete_sequence=["black"],
+            )
+            fig.update_xaxes(
+                type="category",
+                categoryorder="array",
+                categoryarray=list(cfg["libs"].keys()),
+                tickangle=cfg["x_tickangle"],
+            )
+            fig.update_layout(
+                xaxis_title="package",
+                yaxis_title="time (s)" if target == "wall_time" else "memory (kB)",
+                template=plotly_template(),
+            )
+            fig.write_image(draw_dir / f"{mode}.pdf")
