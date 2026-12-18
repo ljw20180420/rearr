@@ -1,44 +1,34 @@
 {
     "configurations": [
         {
-            "name": "(gdb) Launch",
+            "name": "C/C++: g++ build and debug active file",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${command:cmake.launchTargetPath}",
-            "cwd": "${workspaceFolder}",
+            "program": "${fileDirname}/${fileBasenameNoExtension}",
             "args": [
-                "<test.input",
-                ">test.output",
-                "3<test.ref",
-                "-u",
-                "-1",
-                "-v",
-                "-3",
-                "-s0",
-                "-2",
-                "-qv",
-                "-3"
+                "<example/example.post",
+                "3<example/example.ref"
             ],
             "stopAtEntry": false,
-            "environment": [
-                {
-                    "name": "PATH",
-                    "value": "${env:PATH}:${command:cmake.getLaunchTargetDirectory}"
-                },
-                {
-                    "name": "CMAKE_BUILD_TYPE",
-                    "value": "Debug"
-                }
-            ],
-            "externalConsole": true,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
             "MIMode": "gdb",
             "setupCommands": [
                 {
                     "description": "Enable pretty-printing for gdb",
                     "text": "-enable-pretty-printing",
                     "ignoreFailures": true
+                },
+                {
+                    "description": "Set Disassembly Flavor to Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
                 }
-            ]
+            ],
+            "preLaunchTask": "C/C++: g++ build active file",
+            "miDebuggerPath": "/usr/bin/gdb"
         }
-    ]
+    ],
+    "version": "2.0.0"
 }

@@ -17,6 +17,7 @@ __pycache__
 !/paper/tools/PEM-Q-1.0.0
 
 /core/Rearrangement/build/
+/core/Rearrangement/main
 /manim/media
 /manim_NHEJ/media
 /result
