@@ -86,6 +86,8 @@ A dedicated web server is at [qiangwulab](https://qiangwulab.sjtu.edu.cn).
 # TODO
 
 ```
+- Collect pyproject.toml from previous projects
+- Check bio
 - Merge rearr_test repository
 - java version manager
 - 发布pypi包，再从pypi包发布bioconda包
