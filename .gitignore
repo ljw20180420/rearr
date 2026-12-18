@@ -28,4 +28,5 @@ __pycache__
 !/example/example.fa
 !/example/example.ref
 !/example/example.fq
+!/example/example.alg.bak
 /docs/assets/example

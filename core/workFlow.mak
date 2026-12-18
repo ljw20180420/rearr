@@ -1,3 +1,5 @@
+#!/usr/bin/env -S make -f
+
 # Input: fastqFiles, markerIndices, minScores, refFile, directionFile, ext1up, ext1down, ext2up, ext2down, s0, s1, s2, u, v, ru, rv, qu, qv
 
 comma = ,
@@ -19,7 +21,7 @@ RN = $(words $(subst $(comma), ,$(fastqFiles)))
 	markerIndices=$(markerIndices) minScores=$(minScores) demultiplex.sh $< >$@
 
 %.alg: %.post $(refFile) $(directionFile)
-	rearrangement <$< 3<$(refFile) -s0 $(s0) -s1 $(s1) -s2 $(s2) -u $(u) -v $(v) -ru $(ru) -rv $(rv) -qu $(qu) -qv $(qv) | gawk -f correct_micro_homology.awk -- $(refFile) $(directionFile) >$@
+	rearrangement <$< 3<$(refFile) -s0 $(s0) -s1 $(s1) -s2 $(s2) -u $(u) -v $(v) -ru $(ru) -rv $(rv) -qu $(qu) -qv $(qv) | correct_micro_homology.awk -- $(refFile) $(directionFile) >$@
 
 %.direct: %
 	gawk '{for (i = 1; i < NF / 3 - 1; ++i) printf("up\t"); printf("up\n");}' $< >$@

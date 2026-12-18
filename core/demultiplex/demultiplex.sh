@@ -4,7 +4,7 @@ shopt -s expand_aliases
 
 alias ~~~=":<<'~~~bash'"
 
-:<<'~~~bash'
+: <<'~~~bash'
 
 # Usage
 
@@ -113,25 +113,23 @@ flowchart TD
 
 # Source
 ~~~bash
-mapMarker()
-{
-    # Usage: mapMarker minScore markerIndex <reads
-    # Map reads to marker by bowtie2
-    # Input: plain reads
-    # Output: sam file without header
-    minScore=$1
-    markerIndex=$2
-    bowtie2 --quiet --mm --norc --local -L 15 --ma 1 --mp 2,2 --rdg 3,1 --rfg 3,1 --score-min C,${minScore} -r -x "${markerIndex}" -U - 2>/dev/null | samtools view
+mapMarker() {
+	# Usage: mapMarker minScore markerIndex <reads
+	# Map reads to marker by bowtie2
+	# Input: plain reads
+	# Output: sam file without header
+	minScore=$1
+	markerIndex=$2
+	bowtie2 --quiet --mm --norc --local -L 15 --ma 1 --mp 2,2 --rdg 3,1 --rfg 3,1 --score-min C,${minScore} -r -x "${markerIndex}" -U - 2>/dev/null | samtools view
 }
 
-filterMarkers()
-{
-    # Input: seq1|seq2|...|count|flag1|refId1|markerStart1|markerEnd1|seqStart1|seqEnd1|flag2|refId2|markerStart2|markerEnd2|seqStart2|seqEnd2|...
-    # Output: seq1|seq2|...|count|refId|markerStart1|markerEnd1|seqStart1|seqEnd1|markerStart2|markerEnd2|seqStart2|seqEnd2|...
-    # filter out rows with one of the following happens:
-    # 1. seqN failed to align markerIndexN
-    # 2. refIdM != refIdN for some M and N
-    gawk -F "\t" -v OFS="\t" -v firstFlagPos=$((${#markerIndexArray[@]}+2)) '
+filterMarkers() {
+	# Input: seq1|seq2|...|count|flag1|refId1|markerStart1|markerEnd1|seqStart1|seqEnd1|flag2|refId2|markerStart2|markerEnd2|seqStart2|seqEnd2|...
+	# Output: seq1|seq2|...|count|refId|markerStart1|markerEnd1|seqStart1|seqEnd1|markerStart2|markerEnd2|seqStart2|seqEnd2|...
+	# filter out rows with one of the following happens:
+	# 1. seqN failed to align markerIndexN
+	# 2. refIdM != refIdN for some M and N
+	gawk -F "\t" -v OFS="\t" -v firstFlagPos=$((${#markerIndexArray[@]} + 2)) '
         {
             refId = $(firstFlagPos+1)
             for (i = firstFlagPos; i <= NF; i += 6) {
@@ -156,12 +154,11 @@ filterMarkers()
 
 inputFile=$1
 
-IFS=',' read -r -a markerIndexArray <<< "${markerIndices}"
-IFS=',' read -r -a minScoreArray <<< "$minScores"
+IFS=',' read -r -a markerIndexArray <<<"${markerIndices}"
+IFS=',' read -r -a minScoreArray <<<"$minScores"
 maps=""
-for ii in ${!markerIndexArray[@]}
-do
-    maps="${maps} <(cut -f$((ii+1)) ${inputFile} | mapMarker ${minScoreArray[$ii]} ${markerIndexArray[$ii]} | gawk -f getAlignPos.awk)"
+for ii in ${!markerIndexArray[@]}; do
+	maps="${maps} <(cut -f$((ii + 1)) ${inputFile} | mapMarker ${minScoreArray[$ii]} ${markerIndexArray[$ii]} | getAlignPos.awk)"
 done
 
 eval paste "${inputFile}" $maps | filterMarkers

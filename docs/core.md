@@ -136,7 +136,7 @@ Microhomology is common in CRISPR editing output. When microhomology happens, `r
 `correct_micro_homology.awk` allows one to specify which end of the double strand break should be corrected toward the cleavage site up to the microhomology equivalence.
 
 ```shell
-$ gawk -f correct_micro_homology.awk -- \
+$ correct_micro_homology.awk -- \
     reference_file \
     direction_file \
     < rearrangement_file
@@ -249,7 +249,7 @@ flowchart TD
 $ rearrangement \
     < input_file \
     3< reference_file |
-  gawk -f correct_micro_homology.awk -- \
+  correct_micro_homology.awk -- \
     reference_file \
     direction_file
 ```

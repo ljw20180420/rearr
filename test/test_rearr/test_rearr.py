@@ -1,18 +1,22 @@
-#!/usr/bin/env python
-
-import unittest
-import subprocess
-import numpy as np
-from tempfile import mkstemp
 import filecmp
 import os
-from ..utils.random_seq_methods import generate_random_DNA, SNP_DNA, indel_DNA
+import subprocess
+import unittest
+from tempfile import mkstemp
+
+import numpy as np
+
+from ..utils.random_seq_methods import SNP_DNA, generate_random_DNA, indel_DNA
 
 
 class TestRearrangementHelp(unittest.TestCase):
     def test_help(self):
         result = subprocess.run(
-            "rearrangement -h", capture_output=True, shell=True, executable="/bin/bash"
+            "rearrangement -h",
+            capture_output=True,
+            shell=True,
+            executable="/bin/bash",
+            check=True,
         )
         self.assertTrue(result.stdout.decode().startswith("### Basic Usage"))
         result = subprocess.run(
@@ -20,6 +24,7 @@ class TestRearrangementHelp(unittest.TestCase):
             capture_output=True,
             shell=True,
             executable="/bin/bash",
+            check=True,
         )
         self.assertTrue(result.stdout.decode().startswith("### Basic Usage"))
         result = subprocess.run(
@@ -27,6 +32,7 @@ class TestRearrangementHelp(unittest.TestCase):
             capture_output=True,
             shell=True,
             executable="/bin/bash",
+            check=True,
         )
         self.assertTrue(result.stdout.decode().startswith("### Basic Usage"))
 
@@ -38,9 +44,10 @@ class TestRearrangementAlign(unittest.TestCase):
         # Write random references to temp .ref file. Write random correct directions to temp .direct file.
         _, self.ref_file = mkstemp(dir="test/test_rearr", suffix=".ref")
         _, self.direction_file = mkstemp(dir="test/test_rearr", suffix=".direct")
-        with open(self.ref_file, "w") as ref_fd, open(
-            self.direction_file, "w"
-        ) as direction_fd:
+        with (
+            open(self.ref_file, "w") as ref_fd,
+            open(self.direction_file, "w") as direction_fd,
+        ):
             for seg_num in rng.integers(1, 5, 100):
                 for seg_idx in range(seg_num):
                     ref_len = rng.integers(50, 101)
@@ -95,14 +102,16 @@ class TestRearrangementAlign(unittest.TestCase):
             f"""rearrangement < {self.post_file} 3< {self.ref_file} > {self.alg_file}""",
             shell=True,
             executable="/bin/bash",
+            check=True,
         )
         self.assertTrue(
             filecmp.cmp(self.alg_file, "test/test_rearr/output.alg", shallow=False)
         )
         subprocess.run(
-            f"""gawk -f correct_micro_homology.awk -- {self.ref_file} {self.direction_file} < test/test_rearr/output.alg > {self.alg_file}.corrected""",
+            f"""correct_micro_homology.awk -- {self.ref_file} {self.direction_file} < test/test_rearr/output.alg > {self.alg_file}.corrected""",
             shell=True,
             executable="/bin/bash",
+            check=True,
         )
         self.assertTrue(
             filecmp.cmp(

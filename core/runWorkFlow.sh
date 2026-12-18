@@ -4,7 +4,7 @@ shopt -s expand_aliases
 
 alias ~~~=":<<'~~~bash'"
 
-:<<'~~~bash'
+: <<'~~~bash'
 
 # Usage
 
@@ -265,30 +265,21 @@ rv=${rv:-0}
 qu=${qu:-0}
 qv=${qv:--5}
 
-default_prefix=${CONDA_PREFIX:-"${HOME}/.local"}
-prefix=${prefix:-"${default_prefix}"}
-if [ -f "workFlow.mak" ]
-then
-    make_file="workFlow.mak"
-else
-    make_file="${prefix}/share/rearr/workFlow.mak"
-fi
-
-make $@ -f "${make_file}" "${makeTarget}" \
-    fastqFiles="${fastqFiles}" \
-    markerIndices="${markerIndices}" \
-    minScores="${minScores}" \
-    refFile="${refFile}" \
-    directionFile="${directionFile}" \
-    s0="${s0}" \
-    s1="${s1}" \
-    s2="${s2}" \
-    u="${u}" \
-    v="${v}" \
-    ru="${ru}" \
-    rv="${rv}" \
-    qu="${qu}" \
-    qv="${qv}"
+workFlow.mak "$@" -- "${makeTarget}" \
+	fastqFiles="${fastqFiles}" \
+	markerIndices="${markerIndices}" \
+	minScores="${minScores}" \
+	refFile="${refFile}" \
+	directionFile="${directionFile}" \
+	s0="${s0}" \
+	s1="${s1}" \
+	s2="${s2}" \
+	u="${u}" \
+	v="${v}" \
+	ru="${ru}" \
+	rv="${rv}" \
+	qu="${qu}" \
+	qv="${qv}"
 ~~~
 
 ~~~bash

@@ -1,8 +1,10 @@
 [project]
 name = "rearr"
-version = "0.1.0"
-description = "Add your description here"
+version = "1.1.0"
+description = "Detect junction ends of CRISPR editing outcomes"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE.md"]
 authors = [
     { name = "ljw", email = "ljw2017@sjtu.edu.cn" }
 ]
@@ -21,10 +23,34 @@ dependencies = [
     "sh>=2.4.0",
     "waitress>=3.0.2",
 ]
+urls = {Repository = "https://github.com/ljw20180420/rearr.git"}
 
-[project.scripts]
-rearr = "rearr:main"
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { file = "core/**/*.{h,c,hpp,cpp,awk,sh}" }, { file = "CMakeLists.txt" }]
+
+[tool.scikit-build]
+cmake.build-type = "Release"
+minimum-version = "build-system.requires"
+build-dir = "build/{wheel_tag}"
+sdist.exclude = [
+    ".github",
+    "exponential_to_straight",
+    ".gitignore",
+    "download_rearr.sh",
+    "uv.lock",
+    "release.sh"
+]
+sdist.include = [
+    "/src/headers",
+    "/src/main.cpp",
+    "/src/correct_micro_homology.awk",
+]
 
 [build-system]
-requires = ["uv_build>=0.13.5,<0.14.0"]
-build-backend = "uv_build"
+requires = ["scikit-build-core"]
+build-backend = "scikit_build_core.build"
+
+[dependency-groups]
+dev = [
+    "cibuildwheel>=4.4.0",
+]
