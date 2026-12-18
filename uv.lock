@@ -717,11 +717,12 @@ wheels = [
 name = "rearr"
 version = "1.1.0"
 source = { editable = "." }
-dependencies = [
+
+[package.dev-dependencies]
+dev = [
     { name = "biopython" },
-    { name = "celery", extra = ["redis"] },
+    { name = "cibuildwheel" },
     { name = "docopt" },
-    { name = "flask" },
     { name = "kaleido" },
     { name = "numpy" },
     { name = "pandas" },
@@ -729,20 +730,31 @@ dependencies = [
     { name = "pysam" },
     { name = "scipy" },
     { name = "sh" },
+]
+paper = [
+    { name = "biopython" },
+    { name = "docopt" },
+    { name = "kaleido" },
+    { name = "numpy" },
+    { name = "pandas" },
+    { name = "plotly" },
+    { name = "pysam" },
+    { name = "scipy" },
+    { name = "sh" },
+]
+webui = [
+    { name = "celery", extra = ["redis"] },
+    { name = "flask" },
     { name = "waitress" },
 ]
 
-[package.dev-dependencies]
-dev = [
-    { name = "cibuildwheel" },
-]
-
 [package.metadata]
-requires-dist = [
+
+[package.metadata.requires-dev]
+dev = [
     { name = "biopython", specifier = ">=1.88" },
-    { name = "celery", extras = ["redis"], specifier = ">=5.6.3" },
+    { name = "cibuildwheel", specifier = ">=4.4.0" },
     { name = "docopt", specifier = ">=0.6.2" },
-    { name = "flask", specifier = ">=3.1.3" },
     { name = "kaleido", specifier = ">=1.5.0" },
     { name = "numpy", specifier = ">=2.5.4" },
     { name = "pandas", specifier = ">=3.1.0" },
@@ -750,11 +762,23 @@ requires-dist = [
     { name = "pysam", specifier = ">=0.24.1" },
     { name = "scipy", specifier = ">=1.18.1" },
     { name = "sh", specifier = ">=2.4.0" },
+]
+paper = [
+    { name = "biopython", specifier = ">=1.88" },
+    { name = "docopt", specifier = ">=0.6.2" },
+    { name = "kaleido", specifier = ">=1.5.0" },
+    { name = "numpy", specifier = ">=2.5.4" },
+    { name = "pandas", specifier = ">=3.1.0" },
+    { name = "plotly", specifier = ">=7.1.0" },
+    { name = "pysam", specifier = ">=0.24.1" },
+    { name = "scipy", specifier = ">=1.18.1" },
+    { name = "sh", specifier = ">=2.4.0" },
+]
+webui = [
+    { name = "celery", extras = ["redis"], specifier = ">=5.6.3" },
+    { name = "flask", specifier = ">=3.1.3" },
     { name = "waitress", specifier = ">=3.0.2" },
 ]
-
-[package.metadata.requires-dev]
-dev = [{ name = "cibuildwheel", specifier = ">=4.4.0" }]
 
 [[package]]
 name = "redis"

@@ -1,11 +1,11 @@
-#!/usr/bin/env python
-
-import unittest
-import subprocess
-import numpy as np
-from tempfile import mkstemp
 import filecmp
 import os
+import subprocess
+import unittest
+from tempfile import mkstemp
+
+import numpy as np
+
 from ..utils.random_seq_methods import generate_random_DNA
 
 
@@ -33,14 +33,14 @@ class TestRemoveDuplicates(unittest.TestCase):
                 ]
                 for i, idx in enumerate(idxs):
                     seq = seqs[idx]
-                    qual = "".join(
-                        [chr(q33) for q33 in rng.integers(33, 126, len(seq))]
-                    )
+                    qual = "".join([
+                        chr(q33) for q33 in rng.integers(33, 126, len(seq))
+                    ])
                     fd.write(f"""@seq{i}\n{seq}\n+\n{qual}\n""")
 
     def test_remove_duplicates(self):
         subprocess.run(
-            f"""removeDuplicates.sh {' '.join(self.fastqs)} > {self.rmDupFile}""",
+            f"""removeDuplicates.sh {" ".join(self.fastqs)} > {self.rmDupFile}""",
             shell=True,
             executable="/bin/bash",
         )

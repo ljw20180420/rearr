@@ -22,19 +22,18 @@ requirements:
     - make
     - cmake
     - {{ compiler('cxx') }}
+    - {{ stdlib('c') }}
   run:
     - make
     - file
     - sed
     - gawk
-    - python
-    - numpy
     - samtools
     - bowtie2
 
 test:
-  commands:
-    - python -m unittest test.test_suite_all
+  requires:
+    - numpy
   source_files:
     - test
 

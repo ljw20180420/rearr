@@ -1,12 +1,12 @@
-#!/usr/bin/env python
-
-import unittest
-import subprocess
-import numpy as np
-from tempfile import mkstemp
 import filecmp
 import os
-from ..utils.random_seq_methods import generate_random_DNA, SNP_DNA, indel_DNA
+import subprocess
+import unittest
+from tempfile import mkstemp
+
+import numpy as np
+
+from ..utils.random_seq_methods import SNP_DNA, generate_random_DNA, indel_DNA
 
 
 class TestDemultiplex(unittest.TestCase):
@@ -49,13 +49,11 @@ class TestDemultiplex(unittest.TestCase):
                         noDup_seq = r_marker_seq[s_start:s_end]
                         noDup_seq = SNP_DNA(noDup_seq, 0.01, rng)
                         noDup_seq = indel_DNA(noDup_seq, 0.01, rng)
-                        noDup_seq = "".join(
-                            [
-                                generate_random_DNA(rng.integers(11), rng),
-                                noDup_seq,
-                                generate_random_DNA(rng.integers(11), rng),
-                            ]
-                        )
+                        noDup_seq = "".join([
+                            generate_random_DNA(rng.integers(11), rng),
+                            noDup_seq,
+                            generate_random_DNA(rng.integers(11), rng),
+                        ])
                     wd.write(f"{noDup_seq}\t")
                 wd.write(f"{rng.integers(11)}\n")
 
@@ -68,7 +66,7 @@ class TestDemultiplex(unittest.TestCase):
 
     def test_demultiplex(self):
         subprocess.run(
-            f"""markerIndices={','.join(self.markers)} minScores={','.join(self.minScores)} demultiplex.sh {self.rmDupFile} > {self.demultiplexFile}""",
+            f"""markerIndices={",".join(self.markers)} minScores={",".join(self.minScores)} demultiplex.sh {self.rmDupFile} > {self.demultiplexFile}""",
             shell=True,
             executable="/bin/bash",
         )
