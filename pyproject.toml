@@ -30,7 +30,7 @@ cmake.build-type = "Release"
 minimum-version = "build-system.requires"
 build-dir = ".build/{wheel_tag}"
 sdist.exclude = ["*"]
-sdist.include = ["/core"]
+sdist.include = ["/core", "pyproject.toml", "README.md", "LICENSE.md"]
 
 [build-system]
 requires = ["scikit-build-core>=1.1"]

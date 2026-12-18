@@ -1,0 +1,27 @@
+name: Release
+
+on:
+  release:
+    types: [created]
+
+jobs:
+  pypi:
+    name: Publish to PyPI
+    runs-on: ubuntu-latest
+    # Environment and permissions trusted publishing.
+    environment:
+      # This environment will be created in the project automatically when the workflow is run for the first time.
+      name: pypi
+    permissions:
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Build wheels
+        uses: pypa/cibuildwheel@v4.4.0
+      - name: Build SDist
+        run: pipx run uv build --sdist
+      - name: Move wheel to dist
+        run: mv wheelhouse/*.whl -t dist/
+      - name: Publish package distributions to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
