@@ -1,5 +1,5 @@
 /**
- * @file align.h
+ * @file align.hpp
  * @author Jingwei Li (ljw2017@sjtu.edu.cn)
  * @brief Align sequences chimerically.
  *
@@ -12,7 +12,7 @@
 
 #pragma once
 
-#include "parser.h"
+#include "parser.hpp"
 
 /// @brief Define infinity as half of SCORETYPE upper limit. This prevents overflow.
 const static SCORETYPE inf = std::numeric_limits<SCORETYPE>::max() / 2;

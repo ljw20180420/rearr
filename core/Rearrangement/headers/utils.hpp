@@ -1,5 +1,5 @@
 /**
- * @file utils.h
+ * @file utils.hpp
  * @author Jingwei Li (ljw2017@sjtu.edu.cn)
  * @brief Auxilary utils.
  * @date 2024-12-24

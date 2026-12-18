@@ -16,12 +16,13 @@ __pycache__
 !/paper/tools/SIQ-1.8
 !/paper/tools/PEM-Q-1.0.0
 
-/core/Rearrangement/build/
-/core/Rearrangement/main
+/core/.build/
+
 /manim/media
 /manim_NHEJ/media
 /result
 /docker-images/docker_mounts
+
 /example/*
 !/example/lib.sh
 !/example/test.sh
@@ -29,4 +30,5 @@ __pycache__
 !/example/example.ref
 !/example/example.fq
 !/example/example.alg.bak
+
 /docs/assets/example

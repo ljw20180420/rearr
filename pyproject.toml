@@ -8,7 +8,7 @@ license-files = ["LICENSE.md"]
 authors = [
     { name = "ljw", email = "ljw2017@sjtu.edu.cn" }
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.12"
 dependencies = [
     "biopython>=1.88",
     "celery[redis]>=5.6.3",
@@ -26,28 +26,27 @@ dependencies = [
 urls = {Repository = "https://github.com/ljw20180420/rearr.git"}
 
 [tool.uv]
-cache-keys = [{ file = "pyproject.toml" }, { file = "core/**/*.{h,c,hpp,cpp,awk,sh}" }, { file = "CMakeLists.txt" }]
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "core/Rearrangement/*.{hpp,cpp}" },
+    { file = "core/Rearrangement/correct_micro_homology.awk" },
+    { file = "core/demultiplex/demultiplex.sh" },
+    { file = "core/demultiplex/getAlignPos.awk" },
+    { file = "core/removeDuplicates.sh" },
+    { file = "core/runWorkFlow.sh" },
+    { file = "core/workFlow.mak" },
+    { file = "CMakeLists.txt" },
+]
 
 [tool.scikit-build]
 cmake.build-type = "Release"
 minimum-version = "build-system.requires"
-build-dir = "build/{wheel_tag}"
-sdist.exclude = [
-    ".github",
-    "exponential_to_straight",
-    ".gitignore",
-    "download_rearr.sh",
-    "uv.lock",
-    "release.sh"
-]
-sdist.include = [
-    "/src/headers",
-    "/src/main.cpp",
-    "/src/correct_micro_homology.awk",
-]
+build-dir = "core/.build/{wheel_tag}"
+sdist.exclude = ["*"]
+sdist.include = ["/core"]
 
 [build-system]
-requires = ["scikit-build-core"]
+requires = ["scikit-build-core>=1.1"]
 build-backend = "scikit_build_core.build"
 
 [dependency-groups]

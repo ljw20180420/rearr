@@ -1,5 +1,5 @@
 /**
- * @file main.cpp
+ * @file rearrangement.cpp
  * @author Jingwei Li (ljw2017@sjtu.edu.cn)
  * @brief Main file defining the main function.
  * @date 2024-12-25
@@ -8,9 +8,9 @@
  *
  */
 
-#include "headers/parser.h"
-#include "headers/utils.h"
-#include "headers/align.h"
+#include "headers/parser.hpp"
+#include "headers/utils.hpp"
+#include "headers/align.hpp"
 
 /**
  * @brief Main function.

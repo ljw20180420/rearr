@@ -1,5 +1,5 @@
 /**
- * @file parser.h
+ * @file parser.hpp
  * @author Jingwei Li (ljw2017@sjtu.edu.cn)
  * @brief Handle command-line arguments.
  * @date 2024-12-24
