@@ -22,13 +22,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - uses: conda-incubator/setup-miniconda@v3
-        with:
-          environment-file: environment.yml
-          auto-update-conda: true
-
-      - name: Install rearr
-        run: ./install.sh
+      - name: Install Bowtie 2
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bowtie2
 
       - name: Run unit test
-        run: python -m unittest test.test_suite_all
+        run: pipx run uv run python -m unittest test.test_suite_all
