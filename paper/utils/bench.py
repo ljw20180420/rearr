@@ -349,7 +349,7 @@ def bench_amplicon(
         bake_hyperfine(td, "amplicon")(
             textwrap.dedent(
                 f"""\
-                    src/rearr/amplicon.r \
+                    paper/scripts/amplicon.r \
 				    {td / "config.csv"} \
 				    {td / "fastq"} \
                     {td / "alignment.txt"}"""
@@ -436,7 +436,7 @@ def bench_crisprvariants(
                     bwa index -p {td / "ref"} {td / "ref.fa"}
 			        bwa mem -T -9999 {td / "ref"} {td / "query.fq"} |
 			        samtools view -bo {td / "query.bam"} -
-			        src/rearr/crisprvariants.r \
+			        paper/scripts/crisprvariants.r \
                     {sgRNA} \
                     {td / "query.bam"} \
                     {cut1 - 17} \

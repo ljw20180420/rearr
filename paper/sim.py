@@ -3,7 +3,7 @@
 import os
 import pathlib
 
-from rearr import config, draw, sim
+from paper.utils import config, draw, sim
 
 if __name__ == "__main__":
     os.chdir(pathlib.Path(__file__).resolve().parent.parent)
