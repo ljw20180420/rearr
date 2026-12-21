@@ -100,8 +100,7 @@ wrap_script make \
 build_local() {
 	pushd docs
 	bundle update --bundler
-	bundle lock --update
-	bundle install
+	bundle update
 	bundle exec jekyll build
 	popd
 }

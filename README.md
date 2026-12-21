@@ -86,20 +86,32 @@ A dedicated web server is at [qiangwulab](https://qiangwulab.sjtu.edu.cn).
 # TODO
 
 ```
+- can we realize chiemric wavefront?
+- 匹配结果的index输出从0开始
+- 内置并行
+- 内置微同源矫正
+- 用vscode task编写项目脚本
+- 使用SemVer
+  - README和文档加入SemVer说明
+  - README和文档加入关于2.0.0才是稳定版本的说明(或者删除现有版本重新编号)
+- add database
+- Move server package out of rearr into a large nginx project
+- 把json-schema加入vueflow
+- 发布pypi包，再从pypi包发布bioconda包
 - Merge rearr_test repository
 - java version manager
-- 发布pypi包，再从pypi包发布bioconda包
-- [ ] Use GNU autotools to install Rearrangement
+- Use GNU autotools to install Rearrangement
 
 - R
   - arf
   - vscode R extension
     - jdg
   - quarto (vscode)
-  - shiny extension
-  - shiny ui design
+  - R package (2e)
+  - shiny
+    - shiny extension
+    - shiny ui design
 
-- [ ] Fix unittest
 - [ ] Clarify why bioconda meta.yaml not work after using inline test commands instead of run_test.sh
 - [ ] deploy to 交我算生信平台
 - [ ] deploy to galaxy
