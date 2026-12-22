@@ -10,6 +10,10 @@
 
 #pragma once
 
+#ifndef REARR_VERSION
+#define REARR_VERSION "0.0.0-dev"
+#endif
+
 #include <bits/stdc++.h>
 
 /** @brief Alignment scores are of type int32_t. */
@@ -99,6 +103,7 @@ void print_help(
 
                       << "\n### Parameters\n"
                       << "-h, -help, --help: Display help.\n"
+                      << "-version, --version: Display version.\n"
                       << "# Aligning Parameters\n"
                       << "-s0: Mismatching score. (default: " << cc.s0 << ")\n"
                       << "-s1: Matching score for non-extension reference part. (default: " << cc.s1 << ")\n"
@@ -109,6 +114,27 @@ void print_help(
                       << "-rv: Gap-opening penalty for unaligned reference ends. (default: " << cc.rv << ")\n"
                       << "-qu: Gap-extending penalty for unaligned query parts. (default: " << cc.qu << ")\n"
                       << "-qv: Gap-opening penalty for unaligned query parts. (default: " << cc.qv << ")\n";
+            exit(EXIT_SUCCESS);
+        }
+    }
+    return;
+}
+
+/**
+ * @brief Print version if --version or -version is passed through command-line.
+ *
+ * @param[in] argc argc of main function.
+ * @param[in] argv argv of main function.
+ */
+void print_version(
+    int argc,
+    char **argv)
+{
+    for (int i = 1; i < argc; ++i)
+    {
+        if (!strcmp(argv[i], "--version") || !strcmp(argv[i], "-version"))
+        {
+            std::cout << "rearrangement " << REARR_VERSION << '\n';
             exit(EXIT_SUCCESS);
         }
     }

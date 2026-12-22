@@ -36,6 +36,9 @@ int main(
     /// @brief Search --help, -help, -h in command-line arguments. If found, print help.
     print_help(argc, argv);
 
+    /// @brief Search --version, -version in command-line arguments. If found, print version.
+    print_version(argc, argv);
+
     /// @brief Parse all command-line arguments. Save them in cc.
     Command_content cc = command(argc, argv);
 
