@@ -32,3 +32,4 @@ __pycache__
 !/example/example.alg.bak
 
 /docs/assets/example
+/bioconda-recipes

@@ -6,7 +6,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE.md"]
 authors = [
-    { name = "ljw", email = "ljw2017@sjtu.edu.cn" }
+    { name = "ljw20180420", email = "ljw2017@sjtu.edu.cn" }
 ]
 requires-python = ">=3.12"
 dependencies = []
@@ -30,7 +30,7 @@ cmake.build-type = "Release"
 minimum-version = "build-system.requires"
 build-dir = ".build/{wheel_tag}"
 sdist.exclude = ["*"]
-sdist.include = ["/core", "pyproject.toml", "README.md", "LICENSE.md"]
+sdist.include = ["/core", "pyproject.toml", "CMakeLists.txt", "README.md", "LICENSE.md"]
 
 [build-system]
 requires = ["scikit-build-core>=1.1"]

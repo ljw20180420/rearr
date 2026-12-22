@@ -86,6 +86,7 @@ A dedicated web server is at [qiangwulab](https://qiangwulab.sjtu.edu.cn).
 # TODO
 
 ```
+- 从deploy_bioconda.sh去掉rm recipes/rearr/LICENSE.md recipes/rearr/run_test.sh || true
 - can we realize chiemric wavefront?
 - 匹配结果的index输出从0开始
 - 内置并行

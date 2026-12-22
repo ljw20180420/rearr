@@ -25,3 +25,15 @@ jobs:
         run: mv wheelhouse/*.whl -t dist/
       - name: Publish package distributions to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
+
+  bioconda:
+    name: Publish to Bioconda
+    needs: pypi
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository rearr
+        uses: actions/checkout@v6
+      - name: Update fork contents
+        env:
+          GH_TOKEN: ${{ secrets.BIOCONDA_PAT }}
+        run: ./deploy_bioconda.sh "${{ github.repository_owner }}" "${GITHUB_REF_NAME#v}" "formal"
