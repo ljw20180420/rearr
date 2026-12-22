@@ -16,16 +16,14 @@ wait_for_pypi_update() {
 	done
 }
 
-correct_meta() {
-	sed -i -E '
-		/noarch: python/d
-		/number: 0/a\  run_exports:\n    - {{ pin_subpackage("rearr", max_pin="x.x") }}\n  skip: true  # [not linux]
-		/requirements:/a\  build:\n    - {{ stdlib("c") }}\n    - {{ compiler("c") }}\n    - {{ compiler("cxx") }}\n    - cmake\n    - ninja
-		/run:/{
-			n;c\    - make\n    - file\n    - sed\n    - gawk\n    - samtools\n    - bowtie2
-		}
-		/- pip check/a\    - rearrangement -h\n    - rearrangement --version
-	' recipes/rearr/meta.yaml
+get_hash() {
+	curl -s "https://pypi.org/pypi/rearr/${version}/json" | jq -r '.urls[] | select(.packagetype=="sdist") | .digests.sha256'
+}
+
+update_meta() {
+	sed -E 's/<version>/"'${version}'"/; s/<sha256>/"'$(get_hash)'"/' \
+		../meta.yaml \
+		>recipes/rearr/meta.yaml
 }
 
 test_bioconda() {
@@ -54,12 +52,7 @@ else
 fi
 
 git checkout -B "update_rearr" origin/master
-if hash grayskull; then
-	grayskull pypi --no-use-v1-format --output recipes -- rearr==${version}
-else
-	pipx run grayskull pypi --no-use-v1-format --output recipes -- rearr==${version}
-fi
-correct_meta
+update_meta
 rm recipes/rearr/LICENSE.md recipes/rearr/run_test.sh || true
 
 if [[ "${mode}" == "formal" ]]; then
