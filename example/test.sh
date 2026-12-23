@@ -1,7 +1,6 @@
 #!/bin/bash
 
-# 切换运行路径到脚本路径
-cd $(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")" || exit 1
 
 makeTarget="example.alg" \
 	fastqFiles="example.fq" \
