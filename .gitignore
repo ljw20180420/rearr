@@ -17,6 +17,7 @@ __pycache__
 !/paper/tools/PEM-Q-1.0.0
 
 /build
+/dist
 
 /manim/media
 /manim_NHEJ/media
