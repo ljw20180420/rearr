@@ -53,7 +53,6 @@ fi
 
 git checkout -B "update_rearr" origin/master
 update_meta
-rm recipes/rearr/LICENSE.md recipes/rearr/run_test.sh || true
 
 if [[ "${mode}" == "formal" ]]; then
 	git add recipes/rearr
