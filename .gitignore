@@ -16,7 +16,7 @@ __pycache__
 !/paper/tools/SIQ-1.8
 !/paper/tools/PEM-Q-1.0.0
 
-/.build/
+/build
 
 /manim/media
 /manim_NHEJ/media

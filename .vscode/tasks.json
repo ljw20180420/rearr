@@ -11,7 +11,7 @@
                 "-g",
                 "${file}",
                 "-o",
-                "${fileDirname}/../../.build/tasks/${fileBasenameNoExtension}"
+                "${fileDirname}/../../build/tasks/${fileBasenameNoExtension}"
             ],
             "options": {
                 "cwd": "${fileDirname}",

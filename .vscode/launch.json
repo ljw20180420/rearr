@@ -4,7 +4,7 @@
             "name": "C/C++: g++ build and debug active file",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${fileDirname}/../../.build/tasks/${fileBasenameNoExtension}",
+            "program": "${fileDirname}/../../build/tasks/${fileBasenameNoExtension}",
             "args": [
                 "<example/example.post",
                 "3<example/example.ref"

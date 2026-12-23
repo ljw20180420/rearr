@@ -38,4 +38,4 @@ jobs:
       - name: Update fork contents
         env:
           GH_TOKEN: ${{ secrets.BIOCONDA_PAT }}
-        run: ./bioconda.sh "${{ github.repository_owner }}" "${GITHUB_REF_NAME#v}" "formal"
+        run: scripts/bioconda.sh "${{ github.repository_owner }}" "${GITHUB_REF_NAME#v}" "formal"

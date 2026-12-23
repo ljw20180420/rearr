@@ -2,8 +2,8 @@
 
 set -euo pipefail
 
-# change to the dir of the script
-cd $(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")" || exit 1
+cd ..
 
 python -m unittest test.test_suite_all
 
