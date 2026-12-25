@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 
-from paper.utils import complexity, config
+from utils import complexity, config
 
 if __name__ == "__main__":
     cfg = config.complexity_config()

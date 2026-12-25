@@ -17,6 +17,8 @@ def plotly_template() -> go.layout.Template:
                 "ticks": "outside",
                 "ticklen": 5,
                 "tickcolor": "black",
+                "exponentformat": "power",
+                "dtick": 1,
                 "automargin": True,
             },
             yaxis={
@@ -26,6 +28,8 @@ def plotly_template() -> go.layout.Template:
                 "ticks": "outside",
                 "ticklen": 5,
                 "tickcolor": "black",
+                "exponentformat": "power",
+                "dtick": 1,
                 "automargin": True,
             },
             margin={

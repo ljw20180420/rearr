@@ -1,8 +1,11 @@
+from collections import defaultdict
+
 import numpy as np
 import pandas as pd
 import plotly.express as px
 
 from .bench import bench_rearr_full, read_edit, read_ref
+from .draw import plotly_template
 from .random import generate_edit, generate_ref
 
 
@@ -113,6 +116,10 @@ def bench_complexity_rearr(cfg: dict) -> None:
 def draw_complexity_rearr(cfg: dict) -> None:
     (cfg["output_dir"] / "draw").mkdir(exist_ok=True, parents=True)
     df = pd.read_csv(cfg["output_dir"] / "bench.csv", header=0)
+    template = plotly_template()
+
+    exp_min_y_dict = defaultdict(lambda: float("inf"))
+    exp_max_y_dict = defaultdict(lambda: float("-inf"))
     for mode in cfg["modes"]:
         df_slice = df.query("mode == @mode").reset_index(drop=True)
         for y in [
@@ -122,14 +129,65 @@ def draw_complexity_rearr(cfg: dict) -> None:
             "DP_time",
             "backtrack_time",
         ]:
+            exp_min_y = np.floor(np.log2(df_slice[y].min()))
+            exp_max_y = np.ceil(np.log2(df_slice[y].max()))
+            exp_min_y_dict[y] = np.minimum(exp_min_y_dict[y], exp_min_y)
+            exp_max_y_dict[y] = np.maximum(exp_max_y_dict[y], exp_max_y)
+
+    for mode in cfg["modes"]:
+        df_slice = df.query("mode == @mode").reset_index(drop=True)
+        for y in [
+            "total_time",
+            "preprocess_time",
+            "align_time",
+            "DP_time",
+            "backtrack_time",
+        ]:
+            exp_min_y = exp_min_y_dict[y]
+            exp_max_y = exp_max_y_dict[y]
+
             fig = px.line(
                 df_slice,
                 x="ref_len",
                 y=y,
                 color="error_rate",
+                labels={
+                    "ref_len": "sequence length",
+                    y: "time (s)",
+                    "error_rate": "error rate",
+                },
                 log_x=True,
                 log_y=True,
+                range_x=[cfg["ref_lens"][0], cfg["ref_lens"][-1]],
+                range_y=[2**exp_min_y, 2**exp_max_y],
+                template=template,
             )
-            fig.update_yaxes(scaleanchor="x", scaleratio=1)
+            fig.update_xaxes(
+                title_standoff=10,
+                tickvals=cfg["ref_lens"],
+                ticktext=[
+                    f"2<sup>{np.round(np.log2(ref_len)).astype(int)}</sup>"
+                    for ref_len in cfg["ref_lens"]
+                ],
+            )
+            fig.update_yaxes(
+                scaleanchor="x",
+                scaleratio=1,
+                tickvals=2 ** np.arange(exp_min_y, exp_max_y + 1),
+                ticktext=[
+                    f"2<sup>{expo}</sup>"
+                    for expo in range(exp_min_y.astype(int), exp_max_y.astype(int) + 1)
+                ],
+            )
+            width = 800
+            height = 220 + (exp_max_y - exp_min_y) * 60
             fig.update_traces(line={"width": 0.5})
+            fig.update_layout(
+                width=width,
+                height=height,
+                margin={
+                    "t": 20,
+                    "b": 80,
+                },
+            )
             fig.write_image(cfg["output_dir"] / "draw" / f"{mode}_{y}.pdf")
